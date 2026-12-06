@@ -177,7 +177,6 @@ test.describe('The grouped zones tab', () => {
         const groupA = page.locator('.zone-group').nth(0);
 
         await groupA.locator('.zone-group-angle').click();
-        await groupA.locator('.orientation-inherit input').click();
         await groupA.locator('.orientation-angle-input').fill('90');
         await groupA.locator('.orientation-angle-input').press('Enter');
         await page.waitForTimeout(800);

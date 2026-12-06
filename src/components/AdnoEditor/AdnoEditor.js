@@ -7,7 +7,7 @@ import { withTranslation } from "react-i18next";
 import { projectDB } from "../../services/db";
 import { roundTarget } from "../../services/format";
 import { computeNavigatorInfo } from "../../Utils/utils";
-import { hideWorkspace, isInsideAnnotation, revealAnnotation, showWorkspace, watchViewerResize } from "../../Utils/viewport"
+import { hideWorkspace, isInsideAnnotation, keepHomeRotation, revealAnnotation, showWorkspace, watchViewerResize } from "../../Utils/viewport"
 import { preserveTargetRotation } from "../../Utils/orientation"
 import { activeGroupId, buildTargetId, deriveGroups, preserveTargetId, scheduleGroupColors, targetGroupId } from "../../Utils/groups"
 import { imageTileSource, projectImages } from "../../Utils/images"
@@ -57,6 +57,8 @@ class AdnoEditor extends Component {
             showRotationControl: true,
             showFullPageControl: false,
         });
+
+        keepHomeRotation(this.openSeadragon, () => this.props.defaultRotation)
 
         this.openSeadragon.gestureSettingsMouse.clickToZoom = false
 
@@ -379,6 +381,10 @@ class AdnoEditor extends Component {
         if (prevProps.currentImageIndex !== this.props.currentImageIndex) {
             this.openImage(this.props.currentImageIndex)
             return
+        }
+
+        if (prevProps.defaultRotation !== this.props.defaultRotation) {
+            this.openSeadragon.viewport.goHome()
         }
 
         const rebuilt = prevProps.annotations !== this.props.annotations

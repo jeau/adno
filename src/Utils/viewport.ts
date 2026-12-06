@@ -47,9 +47,16 @@ type OsdViewport = {
     fitBounds(bounds: ViewportRect, immediately?: boolean): void,
     getBounds(): ViewportRect,
     getMaxZoom(): number,
+    getZoom(): number,
+    getCenter(): { x: number, y: number },
+    zoomTo(zoom: number, refPoint?: { x: number, y: number }, immediately?: boolean): void,
     panTo(center: { x: number, y: number }, immediately?: boolean): void,
     viewportToViewerElementRectangle(rect: ViewportRect): ViewportRect,
     imageToViewportRectangle(x: number, y: number, width: number, height: number): ViewportRect
+}
+
+type ViewerEvent = {
+    immediately?: boolean
 }
 
 export type Viewer = {
@@ -61,7 +68,7 @@ export type Viewer = {
     addOverlay(options: { element: HTMLElement, location: ViewportRect }): void,
     updateOverlay(element: HTMLElement, location: ViewportRect): void,
     removeOverlay(element: HTMLElement): void,
-    addHandler(event: string, handler: () => void): void,
+    addHandler(event: string, handler: (event: ViewerEvent) => void): void,
     addOnceHandler(event: string, handler: () => void): void,
     removeHandler(event: string, handler: () => void): void,
     destroy(): void
@@ -423,7 +430,13 @@ export function syncViewerSize(viewer: Viewer): boolean {
         return false
     }
 
+    const zoom = viewer.viewport.getZoom()
+    const center = viewer.viewport.getCenter()
+
+    // OpenSeadragon refits its unrotated bounds on resize, which changes the zoom on a quarter turn
     viewer.viewport.resize({ x: width, y: height }, true)
+    viewer.viewport.zoomTo(zoom, undefined, true)
+    viewer.viewport.panTo(center, true)
     viewer.forceRedraw()
 
     return true
@@ -443,6 +456,17 @@ export function followContainer(viewer: Viewer, onResize: () => void): () => voi
 
 export function followViewerSize(viewer: Viewer, annotorious: Annotorious): () => void {
     return followContainer(viewer, () => reapplyAnnotationView(viewer, annotorious))
+}
+
+export function keepHomeRotation(viewer: Viewer, readProjectRotation: () => number | undefined): void {
+    viewer.addHandler('home', ({ immediately }) => {
+        const viewport = viewer.viewport
+        const current = viewport.getRotation()
+        const projectRotation = normalizeAngle(readProjectRotation() || 0)
+
+        cancelPendingTurn(viewer)
+        viewport.setRotation(current + shortestDelta(current, projectRotation), immediately)
+    })
 }
 
 export function frameGroup(viewer: Viewer, annotorious: Annotorious, annotation: Annotation, groupId: GroupId, options: { defaultRotation?: number, transition?: RotationTransition } = {}): boolean {

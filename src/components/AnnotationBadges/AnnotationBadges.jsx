@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faCircleArrowDown, faCircleArrowLeft, faCircleArrowRight, faCircleArrowUp, faCirclePlay } from "@fortawesome/free-solid-svg-icons"
 
-import { getAnnotationRotation } from "../../Utils/orientation"
+import { getAnnotationRotation, toMicroRotation } from "../../Utils/orientation"
 
 import "./AnnotationBadges.css"
 
@@ -21,9 +21,10 @@ export function hasAudio(annotation) {
     return false
 }
 
-export function AnnotationBadges({ annotation, translate }) {
-    const rotation = getAnnotationRotation(annotation)
-    const turned = rotation !== null && rotation !== 0
+export function AnnotationBadges({ annotation, defaultRotation, translate }) {
+    const microRotation = toMicroRotation(getAnnotationRotation(annotation), defaultRotation)
+    const turned = microRotation !== 0
+    const orientationTip = `${translate('annotation.orientation')} : +${microRotation}°`
     const sound = hasAudio(annotation)
 
     if (!turned && !sound) {
@@ -33,10 +34,10 @@ export function AnnotationBadges({ annotation, translate }) {
     return (
         <div className="anno-card-badges">
             {turned &&
-                <div className="tooltip tooltip-bottom z-50" data-tip={`${translate('annotation.orientation')} — ${rotation}°`}>
+                <div className="tooltip tooltip-bottom z-50" data-tip={orientationTip}>
                     <span className="anno-badge anno-badge--orientation">
-                        <FontAwesomeIcon icon={QUARTER_ICONS[rotation] || faCircleArrowUp}
-                            style={QUARTER_ICONS[rotation] ? undefined : { transform: `rotate(${rotation}deg)` }} />
+                        <FontAwesomeIcon icon={QUARTER_ICONS[microRotation] || faCircleArrowUp}
+                            style={QUARTER_ICONS[microRotation] ? undefined : { transform: `rotate(${microRotation}deg)` }} />
                     </span>
                 </div>
             }

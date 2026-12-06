@@ -322,6 +322,7 @@ const Project = ({ editMode }) => {
                             changeSelectedAnno={(newSelectedAnno) => selectAnnotation(newSelectedAnno)}
                             editingMode={editMode}
                             contentPosition={settings.contentPosition}
+                            defaultRotation={settings.defaultRotation}
                             openFullAnnotationView={(annotation) => setState(prev => ({
                                 ...prev,
                                 showFullAnnotationView: true,

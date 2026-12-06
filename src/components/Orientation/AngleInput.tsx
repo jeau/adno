@@ -5,12 +5,11 @@ import { FINE_STEP, SNAP_STEP, VERTICAL_ARROW_DIRECTIONS, stepAngle } from "./di
 
 type Props = {
     value: number,
-    disabled: boolean,
     label: string,
     onCommit(degrees: number): void
 }
 
-export function AngleInput({ value, disabled, label, onCommit }: Props) {
+export function AngleInput({ value, label, onCommit }: Props) {
     const commitTyped = (input: HTMLInputElement) => {
         const typed = parseInt(input.value, 10)
 
@@ -48,7 +47,6 @@ export function AngleInput({ value, disabled, label, onCommit }: Props) {
             className="input input-xs input-bordered orientation-angle-input"
             inputMode="numeric"
             aria-label={label}
-            disabled={disabled}
             defaultValue={value}
             onBlur={commitOnBlur}
             onKeyDown={commitOnKeys} />

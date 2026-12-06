@@ -69,3 +69,19 @@ export function resolveRotation(annotation, defaultRotation) {
 
     return rotation === null ? normalizeAngle(defaultRotation || 0) : rotation
 }
+
+export function toMicroRotation(storedRotation, projectRotation) {
+    if (storedRotation === null) {
+        return 0
+    }
+
+    return normalizeAngle(storedRotation - (projectRotation || 0))
+}
+
+export function toStoredRotation(microRotation, projectRotation) {
+    if (normalizeAngle(microRotation) === 0) {
+        return null
+    }
+
+    return normalizeAngle((projectRotation || 0) + microRotation)
+}

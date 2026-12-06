@@ -11,7 +11,6 @@ const MAJOR_TICK_EVERY = 6
 
 type Props = {
     value: number,
-    disabled: boolean,
     label: string,
     onPreview(degrees: number): void,
     onCommit(degrees: number): void
@@ -41,11 +40,10 @@ function buildTicks(): Tick[] {
 
 const TICKS = buildTicks()
 
-export function OrientationDial({ value, disabled, label, onPreview, onCommit }: Props) {
+export function OrientationDial({ value, label, onPreview, onCommit }: Props) {
     const draggingRef = useRef(false)
 
     const handle = pointOnCircle(value, CENTER, TRACK_RADIUS)
-    const dialClass = disabled ? 'orientation-dial orientation-dial--disabled' : 'orientation-dial'
 
     const angleUnderPointer = (event: PointerEvent<SVGSVGElement>) => {
         const box = event.currentTarget.getBoundingClientRect()
@@ -55,10 +53,6 @@ export function OrientationDial({ value, disabled, label, onPreview, onCommit }:
     }
 
     const startDrag = (event: PointerEvent<SVGSVGElement>) => {
-        if (disabled) {
-            return
-        }
-
         event.currentTarget.setPointerCapture(event.pointerId)
         draggingRef.current = true
         onPreview(angleUnderPointer(event))
@@ -85,7 +79,7 @@ export function OrientationDial({ value, disabled, label, onPreview, onCommit }:
     const nudgeWithArrowKeys = (event: KeyboardEvent<SVGSVGElement>) => {
         const direction = ARROW_DIRECTIONS[event.key]
 
-        if (disabled || direction === undefined) {
+        if (direction === undefined) {
             return
         }
 
@@ -94,7 +88,7 @@ export function OrientationDial({ value, disabled, label, onPreview, onCommit }:
     }
 
     return (
-        <svg className={dialClass}
+        <svg className="orientation-dial"
             viewBox={`0 0 ${SIZE} ${SIZE}`}
             onPointerDown={startDrag}
             onPointerMove={followDrag}
@@ -102,13 +96,12 @@ export function OrientationDial({ value, disabled, label, onPreview, onCommit }:
             onPointerCancel={endDrag}
             onKeyDown={nudgeWithArrowKeys}
             role="slider"
-            tabIndex={disabled ? -1 : 0}
+            tabIndex={0}
             aria-label={label}
             aria-valuemin={0}
             aria-valuemax={359}
             aria-valuenow={value}
-            aria-valuetext={`${value}°`}
-            aria-disabled={disabled}>
+            aria-valuetext={`${value}°`}>
             <circle className="orientation-dial-track" cx={CENTER} cy={CENTER} r={TRACK_RADIUS} />
 
             {TICKS.map(tick =>

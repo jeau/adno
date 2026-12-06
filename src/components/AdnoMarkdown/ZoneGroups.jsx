@@ -7,6 +7,7 @@ import { copyToClipboard } from "../../Utils/clipboard"
 import { MAX_GROUPS, deriveGroups, groupColor, groupLetter, groupRotation } from "../../Utils/groups"
 import { getGroupCutout } from "../../Utils/cutout"
 import { imageApiUrl } from "../../Utils/imageApi"
+import { normalizeAngle } from "../../Utils/orientation"
 import { getTargets } from "../../Utils/targets"
 import { OrientationPopover } from "../Orientation"
 import { ZonePreview } from "./ZonePreview"
@@ -85,6 +86,7 @@ function ZoneGroupCard({ group, annotation, images, total, selectedTargetIndex, 
     const [copiedZone, setCopiedZone] = useState(null)
 
     const rotation = groupRotation(annotation, group.id)
+    const rotationOnScreen = rotation ?? normalizeAngle(defaultRotation || 0)
     const cutout = getGroupCutout(annotation, group.id)
     const firstTarget = group.targets[0]?.target ?? null
 
@@ -121,7 +123,7 @@ function ZoneGroupCard({ group, annotation, images, total, selectedTargetIndex, 
 
             <div className="zone-list">
                 {group.targets.map(({ target, index }) => {
-                    const link = imageApiUrl(target, images || [], rotation)
+                    const link = imageApiUrl(target, images || [], rotationOnScreen)
                     const notice = copiedZone === index && link ? degradedNotice(link, translate) : null
 
                     return <Fragment key={`zone-${index}`}>
