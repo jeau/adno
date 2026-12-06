@@ -1,0 +1,847 @@
+{
+    "@context": [
+        "https://w.adno.app/ns/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+    ],
+    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/manifest.json",
+    "type": "Manifest",
+    "label": {
+        "none": [
+            "Récit du siège de Poitiers par l'amiral de Coligny a travers le tableau de François Nautré de 1619."
+        ]
+    },
+    "items": [
+        {
+            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1",
+            "type": "Canvas",
+            "label": {
+                "none": [
+                    "Récit du siège de Poitiers par l'amiral de Coligny a travers le tableau de François Nautré de 1619."
+                ]
+            },
+            "width": 9718,
+            "height": 5482,
+            "items": [
+                {
+                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1/painting",
+                    "type": "AnnotationPage",
+                    "items": [
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1/painting/image",
+                            "type": "Annotation",
+                            "motivation": "painting",
+                            "body": {
+                                "id": "https://free.iiifhosting.com/iiif/1c8d49343676a04fffcd92979c02e9394e48bac96f590fffbadffc9133cd06b9",
+                                "type": "Image",
+                                "format": "image/jpeg",
+                                "service": [
+                                    {
+                                        "id": "https://free.iiifhosting.com/iiif/1c8d49343676a04fffcd92979c02e9394e48bac96f590fffbadffc9133cd06b9",
+                                        "type": "ImageService3",
+                                        "profile": "level1"
+                                    }
+                                ],
+                                "width": 9718,
+                                "height": 5482
+                            },
+                            "target": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                        }
+                    ]
+                }
+            ],
+            "annotations": [
+                {
+                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1/annotations",
+                    "type": "AnnotationPage",
+                    "items": [
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-0",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>« Le Siège de Poitiers par l'amiral Gaspard de Coligny en 1569 » est une peinture réalisée par François Nautré en 1619. Suite à la mort du chef des armées protestantes, Louis de Condé, à Jarnac (Charente) en mars 1569, c’est ici Gaspard de Coligny qui prend la tête des opérations et fait le siège de Poitiers. Il s'agit donc d’une huile sur toile commémorant le siège et la défense de la ville lors des guerres de Religion.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "tags": [],
+                            "adno:sourceMarkdown": "« Le Siège de Poitiers par l'amiral Gaspard de Coligny en 1569 » est une peinture réalisée par François Nautré en 1619. Suite à la mort du chef des armées protestantes, Louis de Condé, à Jarnac (Charente) en mars 1569, c’est ici Gaspard de Coligny qui prend la tête des opérations et fait le siège de Poitiers. Il s'agit donc d’une huile sur toile commémorant le siège et la défense de la ville lors des guerres de Religion.",
+                            "adno:cutouts": {
+                                "g1": true
+                            },
+                            "target": [
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-0#g1-1",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=782,708,1290,1470",
+                                        "refinedBy": {
+                                            "type": "ImageApiSelector",
+                                            "rotation": "270"
+                                        }
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-0#g1-2",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=5355,2522,3836,1586",
+                                        "refinedBy": {
+                                            "type": "ImageApiSelector",
+                                            "rotation": "270"
+                                        }
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-0#g2-3",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><polygon points=\"1650.0999755859375,2731.300048828125 931.7000122070312,3487.5 1094.9000244140625,3882.800048828125 2788.89990234375,4156.10009765625 3234.60009765625,3048.5 2541,2631.800048828125\" /></svg>"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>En plus de représenter une vue aérienne de la ville de Poitiers, il parsème le tableau des petites scènes datées, montrant l’évolution des combats au fil des jours. La ville est défendue par les troupes du maire Joseph le Bascle. De plus, le comte de Lude, gouverneur du Poitou,  et son armée se sont également retranchés dans la ville après avoir fait le siège de Niort (Deux-Sèvres). Enfin, les armées catholiques du duc de Guise et de son frère, le duc de Mayenne, les ont rejoints.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "En plus de représenter une vue aérienne de la ville de Poitiers, il parsème le tableau des petites scènes datées, montrant l’évolution des combats au fil des jours. La ville est défendue par les troupes du maire Joseph le Bascle. De plus, le comte de Lude, gouverneur du Poitou, et son armée se sont également retranchés dans la ville après avoir fait le siège de Niort (Deux-Sèvres). Enfin, les armées catholiques du duc de Guise et de son frère, le duc de Mayenne, les ont rejoints.",
+                            "target": [
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2#g1-1",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=469,728,2920,1162",
+                                        "refinedBy": {
+                                            "type": "ImageApiSelector",
+                                            "rotation": "0"
+                                        }
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2#g1-2",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><circle cx=\"2174.262375891687\" cy=\"2994.354248046875\" r=\"380.51667684268796\" style=\"stroke: rgb(36, 81, 196);\"></circle></svg>",
+                                        "refinedBy": {
+                                            "type": "ImageApiSelector",
+                                            "rotation": "0"
+                                        }
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2#g2-3",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=6489,797,1504,909"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2#g2-4",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><circle cx=\"5418.736074195334\" cy=\"1658.868840343739\" r=\"647.8746386835828\" style=\"stroke: rgb(196, 98, 42);\"></circle></svg>"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-2#g3-5",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><polygon points=\"7611.2001953125,2988.199951171875 7391.2001953125,3495.39990234375 8156.60009765625,3341.89990234375 8449.2001953125,2441.10009765625 7935.39990234375,2731.60009765625\" /></svg>",
+                                        "refinedBy": {
+                                            "type": "ImageApiSelector",
+                                            "rotation": "0"
+                                        }
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-3",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Au premier plan du tableau, François Nautré a représenté sur le plateau des Dunes Gaspard de Coligny, à droite de la scène, accompagné de deux personnages à cheval. Ce sont Henri de Navarre, le futur Henri IV, et Henri de Bourbon prince de Condé, son cousin. Les deux princes sont à ce moment du conflit les chefs des armées protestantes. Mais en réalité, ils ne participent pas aux combats étant trop jeunes et inexpérimentés, c'est donc l'amiral de Coligny qui est en charge les opérations pendant la troisième guerre de Religion.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Au premier plan du tableau, François Nautré a représenté sur le plateau des Dunes Gaspard de Coligny, à droite de la scène, accompagné de deux personnages à cheval. Ce sont Henri de Navarre, le futur Henri IV, et Henri de Bourbon prince de Condé, son cousin. Les deux princes sont à ce moment du conflit les chefs des armées protestantes. Mais en réalité, ils ne participent pas aux combats étant trop jeunes et inexpérimentés, c'est donc l'amiral de Coligny qui est en charge les opérations pendant la troisième guerre de Religion. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-3#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=3826,4118,1964,533"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-4",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Joseph le Bascle et les échevins de la ville ont essayé d’organiser les défenses de la ville au mieux. Des tranchées sont creusées devant les portes du pont Achard et de la route de Bordeaux.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Joseph le Bascle et les échevins de la ville ont essayé d’organiser les défenses de la ville au mieux. Des tranchées sont creusées devant les portes du pont Achard et de la route de Bordeaux.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-4#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=2122,736,482,445"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-5",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Pour protéger les points les plus stratégiques de la ville, des plateformes d'artillerie sont installées à la porte du Tison et à la porte de Saint-Ladre.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Pour protéger les points les plus stratégiques de la ville, des plateformes d'artillerie sont installées à la porte du Tison et à la porte de Saint-Ladre.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-5#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=2453,2748,675,356",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-6",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Enfin, le maire fait transformer l’église Saint-Hilaire et l’église des Augustins en lieu de stockage de vivres et de fourrages, en anticipation du blocage de l’approvisionnement de la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Enfin, le maire fait transformer l’église Saint-Hilaire et l’église des Augustins en lieu de stockage de vivres et de fourrages, en anticipation du blocage de l’approvisionnement de la ville.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-6#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=4410,1778,577,409"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-7",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>L'événement a lieu en pleine saison des moissons comme nous l’indiquent les lignes de fourrage que François Nautré trace dans les champs entourant la ville. Ce fourrage, laissé à même le sol, montre également que les paysans se sont précipités à l’intérieur des remparts de la ville à l'approche des troupes protestantes. Le peintre représente également ici la grotte où Calvin serait venu prêcher à deux reprises, un lieu d’importance pour la population protestante de la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "L'événement a lieu en pleine saison des moissons comme nous l’indiquent les lignes de fourrage que François Nautré trace dans les champs entourant la ville. Ce fourrage, laissé à même le sol, montre également que les paysans se sont précipités à l’intérieur des remparts de la ville à l'approche des troupes protestantes. Le peintre représente également ici la grotte où Calvin serait venu prêcher à deux reprises, un lieu d’importance pour la population protestante de la ville.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-7#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=601,2646,1109,1545",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-8",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Les premières opérations de Coligny aux alentours du 20 juillet consistent à lancer des escarmouches aux alentours de la ville pour empêcher toute sortie de Poitiers. Venue de Lusignan, l’avant-garde de Coligny se heurte rapidement aux éclaireurs Poitevins.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Les premières opérations de Coligny aux alentours du 20 juillet consistent à lancer des escarmouches aux alentours de la ville pour empêcher toute sortie de Poitiers. Venue de Lusignan, l’avant-garde de Coligny se heurte rapidement aux éclaireurs Poitevins.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-8#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=601,2095,1109,506",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-9",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>L'amiral Coligny installe son camp entre Saint-Benoît et le rocher des Dunes, dans l'actuel quartier des Trois Cités.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "L'amiral Coligny installe son camp entre Saint-Benoît et le rocher des Dunes, dans l'actuel quartier des Trois Cités.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-9#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=1797,3417,1437,910",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-10",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le reste des armées huguenotes s’installe près de l’Hôpital des Champs afin de cerner complètement la ville, bien que ce lieu soit alors la principale léproserie de Poitiers. Ce choix discutable a rapidement de terribles conséquences : les conditions sanitaires se dégradent rapidement dans le camp huguenot, les chroniqueurs du siège indiquent notamment que Coligny lui-même a dû être alité une pendant plusieurs jours.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le reste des armées huguenotes s’installe près de l’Hôpital des Champs afin de cerner complètement la ville, bien que ce lieu soit alors la principale léproserie de Poitiers. Ce choix discutable a rapidement de terribles conséquences : les conditions sanitaires se dégradent rapidement dans le camp huguenot, les chroniqueurs du siège indiquent notamment que Coligny lui-même a dû être alité une pendant plusieurs jours. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-10#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=7909,1311,1320,757"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-11",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 25 juillet, le siège commence officiellement : un premier assaut est donné dans le faubourg de la Cueille-Mirebalaise dans l'objectif d'atteindre la porte Saint-Ladre, principal point d’entrée dans la ville. Les habitants incendient eux-mêmes le faubourg pour éviter que les assaillants ne prennent position trop près des murs de la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 25 juillet, le siège commence officiellement : un premier assaut est donné dans le faubourg de la Cueille-Mirebalaise dans l'objectif d'atteindre la porte Saint-Ladre, principal point d’entrée dans la ville. Les habitants incendient eux-mêmes le faubourg pour éviter que les assaillants ne prennent position trop près des murs de la ville.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-11#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=7776,2950,1095,812"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-12",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le lendemain, la même opération va réduire en cendres le faubourg et l’abbaye Saint-Cyprien, pour défendre le pont qui s’était révélé être un point faible du système de défense de Poitiers lors du précédent sac de la ville par les huguenots en 1562.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le lendemain, la même opération va réduire en cendres le faubourg et l’abbaye Saint-Cyprien, pour défendre le pont qui s’était révélé être un point faible du système de défense de Poitiers lors du précédent sac de la ville par les huguenots en 1562.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-12#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=1409,2815,730,862"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-13",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Par la suite, les attaques vont se poursuivre dans le secteur du château (près de la Porte de Paris) et dans le faubourg de Rochereuil qui est rapidement occupé par les armées de Coligny.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Par la suite, les attaques vont se poursuivre dans le secteur du château (près de la Porte de Paris) et dans le faubourg de Rochereuil qui est rapidement occupé par les armées de Coligny.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-13#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=7227,3057,1281,874"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-14",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 1er août, l'amiral de Coligny porte son attention sur le sud-est de la ville en bombardant le pont Joubert pendant trois jours. La première tour du pont finit par s'effondrer, le rendant inutilisable.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 1er août, l'amiral de Coligny porte son attention sur le sud-est de la ville en bombardant le pont Joubert pendant trois jours. La première tour du pont finit par s'effondrer, le rendant inutilisable.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-14#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=6526,668,471,341"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-15",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>En réponse, les Poitevins installent de nouveaux canons sur la plateforme du couvent des Carmes et tendent des toiles dans la Grand’Rue pour masquer les différents mouvements des troupes et des passants.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "En réponse, les Poitevins installent de nouveaux canons sur la plateforme du couvent des Carmes et tendent des toiles dans la Grand’Rue pour masquer les différents mouvements des troupes et des passants. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-15#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=5156,2448,570,460",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-16",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 7 août, une batterie est mise en place en amont du pont Saint-Cyprien pour détruire la tour du pont depuis laquelle les défenseurs tuent les soldats logés dans les ruines de l’abbaye Saint-Cyprien. La tour est mise hors d’usage ce qui bloque complètement cet accès à la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 7 août, une batterie est mise en place en amont du pont Saint-Cyprien pour détruire la tour du pont depuis laquelle les défenseurs tuent les soldats logés dans les ruines de l’abbaye Saint-Cyprien. La tour est mise hors d’usage ce qui bloque complètement cet accès à la ville. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-16#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=2723,2877,908,1153",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-17",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 10 août, les soldats de Coligny construisent un pont en bois pour rejoindre le Pré-l‘Abbesse depuis la brèche faite au niveau de la tour Bénisson. En réponse, les échevins décident d’inonder la prairie en bouchant le canal relié au Clain.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 10 août, les soldats de Coligny construisent un pont en bois pour rejoindre le Pré-l‘Abbesse depuis la brèche faite au niveau de la tour Bénisson. En réponse, les échevins décident d’inonder la prairie en bouchant le canal relié au Clain.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-17#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=5061,3319,431,192"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-18",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 12 août, ce sont cette fois les assiégés qui prennent une initiative en tentant une sortie par la porte de la Tranchée. Coligny réagit et fait creuser une tranchée reliant la Boivre à la vallée du Clain, pour faciliter la surveillance de cette zone.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 12 août, ce sont cette fois les assiégés qui prennent une initiative en tentant une sortie par la porte de la Tranchée. Coligny réagit et fait creuser une tranchée reliant la Boivre à la vallée du Clain, pour faciliter la surveillance de cette zone.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-18#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=1299,1943,1050,677",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-19",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 13 août, une pièce d’artillerie est installée par les protestants pour détruire le moulin de Tison. Cette perte stratégique entraîne des difficultés de ravitaillement du côté des défenseurs, notamment chez les populations les plus pauvres qui sont chassées de la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 13 août, une pièce d’artillerie est installée par les protestants pour détruire le moulin de Tison. Cette perte stratégique entraîne des difficultés de ravitaillement du côté des défenseurs, notamment chez les populations les plus pauvres qui sont chassées de la ville. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-19#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=2335,2667,1485,675"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-20",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>À partir du 20 août, après presque un mois de siège sans succès, les armées de Coligny s’impatientent et les attaques sont de plus en plus fréquentes, notamment au niveau d’une grande brèche faite à proximité du pont Saint-Cyprien, au niveau de l’actuel pont Neuf.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "À partir du 20 août, après presque un mois de siège sans succès, les armées de Coligny s’impatientent et les attaques sont de plus en plus fréquentes, notamment au niveau d’une grande brèche faite à proximité du pont Saint-Cyprien, au niveau de l’actuel pont Neuf.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-20#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=5252,1485,971,872"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-21",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Les échevins décident de fermer les arches du pont de Rochereuil avec des pales de laine étanches, pour créer des inondations en amont du pont et empêcher de potentielles intrusions au niveau de la grande brèche et du Pré-l’Abbesse.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Les échevins décident de fermer les arches du pont de Rochereuil avec des pales de laine étanches, pour créer des inondations en amont du pont et empêcher de potentielles intrusions au niveau de la grande brèche et du Pré-l’Abbesse. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-21#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=8542,2101,583,975"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-22",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le 24 août, une canonnade sans précédent s’abat sur la ville ; plus de 800 coups sont tirés dans la journée. Coligny rassemble ses armées en ordre de bataille pour faire une démonstration de force.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le 24 août, une canonnade sans précédent s’abat sur la ville ; plus de 800 coups sont tirés dans la journée. Coligny rassemble ses armées en ordre de bataille pour faire une démonstration de force.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-22#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=7458,2122,1235,1976",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-23",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Toute la garnison de la ville se met rapidement en alerte. Les différents commandants surveillent en personne les zones les plus sensibles. Ainsi, le duc de Guise et le duc de Mayenne se postent devant l'abbaye de Montierneuf avec un groupe de cavaliers, prêts à intervenir au Pré-l’Abbesse.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Toute la garnison de la ville se met rapidement en alerte. Les différents commandants surveillent en personne les zones les plus sensibles. Ainsi, le duc de Guise et le duc de Mayenne se postent devant l'abbaye de Montierneuf avec un groupe de cavaliers, prêts à intervenir au Pré-l’Abbesse.",
+                            "target": [
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-23#g1-1",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=2202,2419,1019,1185"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-23#g1-2",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><polygon points=\"6479.10009765625,1730.4000244140625 4275,1690.5 4561.7001953125,3009.199951171875 5598.39990234375,3521 6834.2998046875,3257.60009765625 7327.2998046875,2278.39990234375 6908.60009765625,1913.699951171875\" /></svg>"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-24",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Le comte de Lude et la milice bourgeoise du maire Joseph le Bascle se déploient quant à eux le long du rempart sud-est entre le pont Saint-Cyprien et le pont Joubert. On note également la présence du drapeau de l’armée du Pape (clés blanches croisées sur fond rouge) venue se battre aux cotés des catholiques.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Le comte de Lude et la milice bourgeoise du maire Joseph le Bascle se déploient quant à eux le long du rempart sud-est entre le pont Saint-Cyprien et le pont Joubert. On note également la présence du drapeau de l’armée du Pape (clés blanches croisées sur fond rouge) venue se battre aux cotés des catholiques. ",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-24#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=3569,2958,399,269"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-25",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Coligny ne donne finalement pas l’assaut, laissant ainsi le temps aux défenseurs de réparer le pont de Rochereuil afin que le duc de Guise puisse envoyer des émissaires en direction de Châtellerault, pour demander secours et renfort à l'armée royale.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Coligny ne donne finalement pas l’assaut, laissant ainsi le temps aux défenseurs de réparer le pont de Rochereuil afin que le duc de Guise puisse envoyer des émissaires en direction de Châtellerault, pour demander secours et renfort à l'armée royale.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-25#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=3941,1103,1192,694"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-26",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>À partir du 28 août, toutes les attaques protestantes se portent sur Rochereuil avec l'objectif de détruire la tour protégeant le pont pour pénétrer enfin dans la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "À partir du 28 août, toutes les attaques protestantes se portent sur Rochereuil avec l'objectif de détruire la tour protégeant le pont pour pénétrer enfin dans la ville.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-26#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=7951,2231,1602,709"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-27",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Afin de désorienter les défenseurs, l'amiral de Coligny ordonne une attaque de diversion entre la porte de la Tranchée et la porte du pont Achard afin qu'une partie des défenseurs quitte Rochereuil pour venir défendre le quartier de l’église Saint-Hilaire.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Afin de désorienter les défenseurs, l'amiral de Coligny ordonne une attaque de diversion entre la porte de la Tranchée et la porte du pont Achard afin qu'une partie des défenseurs quitte Rochereuil pour venir défendre le quartier de l’église Saint-Hilaire.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-27#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "value": "xywh=1812,1660,1295,725",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-28",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Malgré cette diversion, les troupes protestantes ne progressent pas et, au début du mois de septembre, les défenseurs prennent petit à petit l'avantage dans les combats. La dernière tentative de Coligny consiste à installer tous les canons sur les coteaux surplombant Rochereuil pour bombarder le château. Néanmoins, les contre-batteries de la porte Saint-Ladre repoussent une nouvelle fois cette offensive.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Malgré cette diversion, les troupes protestantes ne progressent pas et, au début du mois de septembre, les défenseurs prennent petit à petit l'avantage dans les combats. La dernière tentative de Coligny consiste à installer tous les canons sur les coteaux surplombant Rochereuil pour bombarder le château. Néanmoins, les contre-batteries de la porte Saint-Ladre repoussent une nouvelle fois cette offensive.",
+                            "target": {
+                                "type": "SpecificResource",
+                                "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-28#g1-1",
+                                "selector": {
+                                    "type": "FragmentSelector",
+                                    "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                    "value": "xywh=5842,2034,1404,914"
+                                },
+                                "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                            }
+                        },
+                        {
+                            "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-29",
+                            "type": "Annotation",
+                            "motivation": "commenting",
+                            "body": {
+                                "type": "TextualBody",
+                                "value": "<p>Les 4, 5 et 6 septembre, les Pictaviens réussissent à forcer le blocage protestant pour faire plusieurs sorties victorieuses et reprendre du terrain dans les faubourgs de la ville.</p>",
+                                "format": "text/html",
+                                "purpose": "commenting"
+                            },
+                            "adno:sourceMarkdown": "Les 4, 5 et 6 septembre, les Pictaviens réussissent à forcer le blocage protestant pour faire plusieurs sorties victorieuses et reprendre du terrain dans les faubourgs de la ville.",
+                            "target": [
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-29#g1-1",
+                                    "selector": {
+                                        "type": "FragmentSelector",
+                                        "conformsTo": "http://www.w3.org/TR/media-frags/",
+                                        "value": "xywh=1825,2481,2531,1350"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                },
+                                {
+                                    "type": "SpecificResource",
+                                    "id": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/annotations/https://example.com/canvas-1/annopage-2/anno-29#g1-2",
+                                    "selector": {
+                                        "type": "SvgSelector",
+                                        "value": "<svg><path d=\"M4584.0400390625 1397.8316650390625 L4584.0400390625 1403.3187255859375 L4603.24462890625 1436.2410888671875 L4640.044921875 1493.38037109375 L4664.73681640625 1534.5333251953125 L4683.94140625 1564.7120361328125 L4705.8896484375 1586.6602783203125 L4725.09423828125 1600.3779296875 L4747.04248046875 1619.5826416015625 L4777.2216796875 1647.0179443359375 L4812.88720703125 1679.9403076171875 L4854.0400390625 1712.8626708984375 L4892.44970703125 1748.5284423828125 L4930.85888671875 1781.4508056640625 L4966.52490234375 1817.11669921875 L4996.70361328125 1839.06494140625 L5007.677734375 1844.552001953125 L5013.1650390625 1850.0390625 L5015.908203125 1852.7825927734375 L5012.68994140625 1855.13037109375 L5015.908203125 1852.7825927734375\"></path></svg>"
+                                    },
+                                    "source": "https://adno.app/projects/019d05b5-2aa2-73b8-b375-5be11fd780c8/canvas/1"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "adno:project": {
+        "id": "019d05b5-2aa2-73b8-b375-5be11fd780c8",
+        "settings": {
+            "delay": 5,
+            "showNavigator": true,
+            "toolsbarOnFs": true,
+            "sidebarEnabled": true,
+            "startbyfirstanno": false,
+            "shouldAutoPlayAnnotations": false,
+            "rotation": false,
+            "displayToolbar": true,
+            "tags": [],
+            "outlineWidth": "outline-1px",
+            "outlineColor": "outline-white",
+            "outlineColorFocus": "outline-focus-yellow",
+            "showOutlines": true,
+            "showEyes": true,
+            "soundMode": "no_sound",
+            "contentPosition": "left",
+            "mosaicRatio": "1/2",
+            "mosaicRotation": 90,
+            "defaultRotation": 90
+        },
+        "images": [
+            {
+                "id": "https://free.iiifhosting.com/iiif/1c8d49343676a04fffcd92979c02e9394e48bac96f590fffbadffc9133cd06b9/info.json",
+                "source": "https://free.iiifhosting.com/iiif/1c8d49343676a04fffcd92979c02e9394e48bac96f590fffbadffc9133cd06b9/info.json",
+                "label": "",
+                "type": "iiif",
+                "width": 9718,
+                "height": 5482
+            }
+        ],
+        "created": "2026-03-19T10:47:32.258Z",
+        "modified": "2026-12-06T11:09:20.099Z",
+        "generator": {
+            "id": "https://adno.app",
+            "type": "Software",
+            "name": "Adno"
+        }
+    }
+}
