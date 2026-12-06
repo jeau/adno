@@ -12,7 +12,9 @@ test.afterEach(async ({ page }) => {
 
 test('should import https://bastaire.msh.uca.fr/iiif/3/10243/manifest as project', async ({ page }) => {
   test.skip(!!process.env.CI, 'Import IIIF externe : tuiles injoignables depuis le CI');
-  await loadImageProjectFromURL(page, 'https://bastaire.msh.uca.fr/iiif/3/10243/manifest')
+  await loadImageProjectFromURL(page, 'https://bastaire.msh.uca.fr/iiif/3/10243/manifest', {
+    manifestHasSeveralImages: true
+  })
 });
 
 test('should https://static.emf.fr/adno/bsg/annotations.json detect as adno project', async ({ page }) => {
@@ -44,14 +46,18 @@ async function loadProjectFromURL(page, url) {
   await expect(page.locator('.a9s-annotationlayer')).toBeVisible();
 }
 
-async function loadImageProjectFromURL(page, url) {
+async function loadImageProjectFromURL(page, url, { manifestHasSeveralImages }) {
   await page.goto('http://localhost:1234/#/');
   await page.getByPlaceholder('https://iiif.emf.fr/iiif/3/').click();
   await page.getByPlaceholder('https://iiif.emf.fr/iiif/3/').fill('baas');
   await page.getByPlaceholder('https://iiif.emf.fr/iiif/3/').press('ControlOrMeta+a');
   await page.getByPlaceholder('https://iiif.emf.fr/iiif/3/').fill(url);
   await page.getByRole('button', { name: 'Create my own project' }).click();
-  await page.getByRole('button', { name: 'Use this picture for my' }).click();
+
+  if (manifestHasSeveralImages) {
+    await page.getByRole('button', { name: 'Use this picture for my' }).click();
+  }
+
   await page.getByPlaceholder('Add a title to your project').click();
   await page.getByPlaceholder('Add a title to your project').fill('Project');
   await page.getByPlaceholder('Add a little text to describe').click();
@@ -85,7 +91,9 @@ test('should import URL with encoded param', async ({ page }) => {
 
 test('shoud load resource with nested service field', async ({ page }) => {
   test.skip(!!process.env.CI, 'Import IIIF externe : tuiles injoignables depuis le CI');
-  await loadImageProjectFromURL(page, 'https://apicollections.parismusees.paris.fr/iiif/320144731/manifest')
+  await loadImageProjectFromURL(page, 'https://apicollections.parismusees.paris.fr/iiif/320144731/manifest', {
+    manifestHasSeveralImages: false
+  })
 })
 
 
