@@ -4,7 +4,8 @@ import { withRouter } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDownLong, faEdit, faPlus, faTrashAlt, faUpLong } from "@fortawesome/free-solid-svg-icons"
 
-import Swal from "sweetalert2";
+import { askConfirmation } from "../../Confirm"
+import { toast } from "../../Toast/store"
 
 import OneCardView from "../../AdnoViewer/ViewerAnnotationCards/OneCardView/OneCardView"
 
@@ -49,29 +50,23 @@ class AnnotationCards extends Component {
             })
     }
 
-    deleteAnnotation = (annotationID) => {
-
-        Swal.fire({
+    deleteAnnotation = async (annotationID) => {
+        const confirmed = await askConfirmation({
             title: this.props.t('modal.ask_delete'),
-            showCancelButton: true,
-            confirmButtonText: this.props.t('modal.confirm_del_annotation'),
-            cancelButtonText: this.props.t('modal.cancel'),
-            icon: 'warning',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                const annotations = this.props.annotations.filter(annotation => annotation.id != annotationID);
-
-                projectDB.updateAnnotations(this.props.match.params.id, annotations)
-                    .then(() => {
-                        Swal.fire(this.props.t('modal.del_annotation_confirmation'), '', 'success')
-                            .then((result) => {
-                                if (result.isConfirmed) {
-                                    this.props.updateAnnos(annotations)
-                                }
-                            })
-                    })
-            }
+            confirmLabel: this.props.t('modal.confirm_del_annotation'),
+            cancelLabel: this.props.t('modal.cancel'),
+            destructive: true
         })
+
+        if (!confirmed) {
+            return
+        }
+
+        const annotations = this.props.annotations.filter(annotation => annotation.id != annotationID)
+
+        await projectDB.updateAnnotations(this.props.match.params.id, annotations)
+        this.props.updateAnnos(annotations)
+        toast.success(this.props.t('modal.del_annotation_confirmation'))
     }
 
     render() {

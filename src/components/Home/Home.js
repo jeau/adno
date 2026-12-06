@@ -4,7 +4,7 @@ import { withRouter } from "react-router";
 import { faAdd, faLink } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-import Swal from "sweetalert2";
+import { toast } from "../Toast/store";
 
 import { manageUrls } from "../AdnoUrls/manageUrls";
 
@@ -43,14 +43,8 @@ class Home extends Component {
             if (this.state.url) {
                 try {
                     manageUrls(this.props, this.state.url, this.props.t)
-                        .catch(message => {
-                            Swal.fire({
-                                title: this.props.t('errors.wrong_url'),
-                                showCancelButton: true,
-                                showConfirmButton: false,
-                                cancelButtonText: 'OK',
-                                icon: 'warning',
-                            })
+                        .catch(() => {
+                            toast.warning(this.props.t('errors.wrong_url'))
                         })
                         .finally(() => this.setState({ loading: false }))
                 } catch (err) {
@@ -59,14 +53,7 @@ class Home extends Component {
                 }
 
             } else {
-                // Display a warning popup if the URL is not filled
-                Swal.fire({
-                    title: this.props.t('errors.wrong_url'),
-                    showCancelButton: true,
-                    showConfirmButton: false,
-                    cancelButtonText: 'OK',
-                    icon: 'warning',
-                })
+                toast.warning(this.props.t('errors.wrong_url'))
                 this.setState({ loading: false })
             }
         })

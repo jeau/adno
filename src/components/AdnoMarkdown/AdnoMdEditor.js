@@ -14,7 +14,8 @@ import '@toast-ui/editor/dist/i18n/fr-fr';
 import '@toast-ui/editor/dist/i18n/es-es';
 
 import { withTranslation } from 'react-i18next';
-import Swal from 'sweetalert2';
+import { askChoice } from "../Confirm";
+import { toast } from "../Toast/store";
 import { projectDB } from '../../services/db';
 import { annotationMarkdown, withContent } from '../../services/format';
 import { withGroupCutout } from "../../Utils/cutout"
@@ -162,25 +163,23 @@ class AdnoMdEditor extends Component {
         || this.tagsSignature() !== this._initialTags
         || this.audioSignature() !== this._initialAudio
 
-    confirmLeave = () => {
+    confirmLeave = async () => {
         if (!this.isDirty()) {
-            return Promise.resolve(true)
+            return true
         }
 
-        return Swal.fire({
+        const answer = await askChoice({
             title: this.props.t('editor.unsaved_changes'),
-            showCancelButton: true,
-            confirmButtonText: this.props.t('editor.md_save'),
-            cancelButtonText: this.props.t('editor.unsaved_discard'),
-            icon: 'warning'
-        }).then(result => {
-            if (result.isConfirmed) {
-                this.saveMD()
-                return true
-            }
-
-            return result.dismiss === Swal.DismissReason.cancel
+            confirmLabel: this.props.t('editor.md_save'),
+            cancelLabel: this.props.t('editor.unsaved_discard'),
+            destructive: false
         })
+
+        if (answer === 'confirmed') {
+            this.saveMD()
+        }
+
+        return answer !== 'dismissed'
     }
 
     requestClose = () => {
@@ -237,16 +236,7 @@ class AdnoMdEditor extends Component {
             const idx = annos.findIndex(anno => anno.id === currentSelectedAnno.id);
             annos[idx] = currentSelectedAnno;
         } else {
-            Swal.fire({
-                title: this.props.t('errors.error_found'),
-                showCancelButton: false,
-                confirmButtonText: 'Ok',
-                icon: 'warning',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.props.closeMdEditor()
-                }
-            })
+            toast.error(this.props.t('errors.error_found'))
         }
 
         projectDB.updateAnnotations(this.props.selectedProjectId, annos)

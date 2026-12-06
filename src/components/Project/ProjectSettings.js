@@ -3,7 +3,7 @@ import { Component } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSave } from "@fortawesome/free-solid-svg-icons";
 
-import Swal from "sweetalert2";
+import { toast } from "../Toast/store";
 
 import "./ProjectSettings.css";
 
@@ -39,12 +39,7 @@ class ProjectSettings extends Component {
         this.props.updateSettings(this.state.settings)
         this.props.closeSettings()
 
-        Swal.fire({
-            title: this.props.t('modal.settings_updated_success'),
-            showCancelButton: false,
-            confirmButtonText: 'Ok',
-            icon: 'success',
-        })
+        toast.success(this.props.t('modal.settings_updated_success'))
     }
 
     getAllAnnotationsTags = () => {
