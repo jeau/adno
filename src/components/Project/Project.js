@@ -5,6 +5,8 @@ import { buildTagsList } from "../../Utils/utils";
 import { defaultProjectSettings } from "../../Utils/project";
 import { ensureTargetGroups, groupPalette } from "../../Utils/groups"
 import { projectImages } from "../../Utils/images"
+import { hasOwnRotation, shiftRotations } from "../../Utils/orientation"
+import { askConfirmation } from "../Confirm"
 import { exportManifest } from "../../services/format";
 import { InfinitySpin } from 'react-loader-spinner'
 import { projectDB } from "../../services/db";
@@ -75,9 +77,34 @@ const Project = ({ editMode }) => {
         }
     }, [editMode, state.audioContexts]);
 
+    const turnAnnotationsWithProject = async (rotationDelta) => {
+        const turnedAnnotations = shiftRotations(state.annotations, rotationDelta)
+
+        setState(prev => ({ ...prev, annotations: turnedAnnotations }))
+        await projectDB.updateAnnotations(id, turnedAnnotations)
+    }
+
     const updateSettings = async (newSettings) => {
+        const rotationDelta = (newSettings.defaultRotation || 0) - (state.settings.defaultRotation || 0)
+        const mustAsk = rotationDelta !== 0 && state.annotations.some(hasOwnRotation)
+
         setState(prev => ({ ...prev, settings: newSettings }));
         await projectDB.update(id, { settings: newSettings });
+
+        if (!mustAsk) {
+            return
+        }
+
+        const annotationsFollow = await askConfirmation({
+            title: t('modal.turn_annotations'),
+            confirmLabel: t('modal.confirm_turn_annotations'),
+            cancelLabel: t('modal.keep_annotations'),
+            destructive: false
+        })
+
+        if (annotationsFollow) {
+            await turnAnnotationsWithProject(rotationDelta)
+        }
     };
 
     const selectAnnotation = (annotation, targetIndex = 0) => {

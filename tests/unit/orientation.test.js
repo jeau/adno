@@ -1,5 +1,81 @@
 import { describe, expect, it } from 'vitest'
-import { toMicroRotation, toStoredRotation } from '../../src/Utils/orientation'
+import { getTargetRotation, hasOwnRotation, shiftRotations, toMicroRotation, toStoredRotation } from '../../src/Utils/orientation'
+
+function buildTarget(rotation) {
+    const selector = {
+        type: 'FragmentSelector',
+        value: 'xywh=0,0,10,10'
+    }
+
+    if (rotation === null) {
+        return {
+            source: 'image',
+            selector
+        }
+    }
+
+    return {
+        source: 'image',
+        selector: {
+            ...selector,
+            refinedBy: {
+                type: 'ImageApiSelector',
+                rotation: String(rotation)
+            }
+        }
+    }
+}
+
+describe('hasOwnRotation', () => {
+    it('is false when no target carries an angle', () => {
+        const annotation = {
+            id: 'a',
+            target: buildTarget(null)
+        }
+
+        expect(hasOwnRotation(annotation)).toBe(false)
+    })
+
+    it('is true as soon as one target carries an angle', () => {
+        const annotation = {
+            id: 'a',
+            target: [buildTarget(null), buildTarget(120)]
+        }
+
+        expect(hasOwnRotation(annotation)).toBe(true)
+    })
+})
+
+describe('shiftRotations', () => {
+    it('turns every stored angle by the delta and wraps around the full turn', () => {
+        const annotations = [
+            {
+                id: 'a',
+                target: buildTarget(120)
+            },
+            {
+                id: 'b',
+                target: [buildTarget(300), buildTarget(0)]
+            }
+        ]
+
+        const [first, second] = shiftRotations(annotations, 90)
+
+        expect(getTargetRotation(first.target)).toBe(210)
+        expect(second.target.map(getTargetRotation)).toEqual([30, 90])
+    })
+
+    it('leaves the targets that follow the project untouched', () => {
+        const annotations = [
+            {
+                id: 'a',
+                target: buildTarget(null)
+            }
+        ]
+
+        expect(shiftRotations(annotations, 90)).toEqual(annotations)
+    })
+})
 
 describe('toMicroRotation', () => {
     it('reads a target with no angle as following the project', () => {

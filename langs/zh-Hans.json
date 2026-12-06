@@ -181,7 +181,10 @@
         "confirm_del_annotation": "是，删除此标注",
         "del_annotation_confirmation": "标注已成功删除",
         "project_edit_success": "项目已成功更新！",
-        "settings_updated_success": "设置已成功更新！"
+        "settings_updated_success": "设置已成功更新！",
+        "turn_annotations": "是否同时旋转已单独设置方向的标注？",
+        "confirm_turn_annotations": "旋转",
+        "keep_annotations": "保持不变"
     },
     "annotation": {
         "no_content": "暂无内容",

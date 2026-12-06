@@ -181,7 +181,10 @@
         "confirm_del_annotation": "Supprimer",
         "del_annotation_confirmation": "Annotation supprimée",
         "project_edit_success": "Projet mis à jour",
-        "settings_updated_success": "Paramètres mis à jour"
+        "settings_updated_success": "Paramètres mis à jour",
+        "turn_annotations": "Tourner aussi les annotations qui ont leur propre orientation ?",
+        "confirm_turn_annotations": "Tourner",
+        "keep_annotations": "Laisser"
     },
     "annotation": {
         "no_content": "aucun contenu",

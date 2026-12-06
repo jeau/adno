@@ -181,7 +181,10 @@
         "confirm_del_annotation": "Delete",
         "del_annotation_confirmation": "Annotation deleted",
         "project_edit_success": "Project updated",
-        "settings_updated_success": "Settings updated"
+        "settings_updated_success": "Settings updated",
+        "turn_annotations": "Also turn the annotations that have their own orientation?",
+        "confirm_turn_annotations": "Turn",
+        "keep_annotations": "Leave"
     },
     "annotation": {
         "no_content": "no content yet",

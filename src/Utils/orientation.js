@@ -1,4 +1,4 @@
-import { getTargets } from "./targets"
+import { getTargets, withTargets } from "./targets"
 
 const IMAGE_API_SELECTOR = "ImageApiSelector"
 
@@ -68,6 +68,28 @@ export function resolveRotation(annotation, defaultRotation) {
     const rotation = getAnnotationRotation(annotation)
 
     return rotation === null ? normalizeAngle(defaultRotation || 0) : rotation
+}
+
+export function hasOwnRotation(annotation) {
+    return getTargets(annotation).some(target => getTargetRotation(target) !== null)
+}
+
+function shiftTargetRotation(target, rotationDelta) {
+    const storedRotation = getTargetRotation(target)
+
+    if (storedRotation === null) {
+        return target
+    }
+
+    return withTargetRotation(target, storedRotation + rotationDelta)
+}
+
+export function shiftRotations(annotations, rotationDelta) {
+    return annotations.map(annotation => {
+        const shiftedTargets = getTargets(annotation).map(target => shiftTargetRotation(target, rotationDelta))
+
+        return withTargets(annotation, shiftedTargets)
+    })
 }
 
 export function toMicroRotation(storedRotation, projectRotation) {
