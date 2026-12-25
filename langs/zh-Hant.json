@@ -124,9 +124,7 @@
             "zones": "區域"
         },
         "empty_list": "無選項",
-        "orientation_inherit": "專案預設值",
         "orientation": "方向",
-        "orientation_default": "預設",
         "orientation_free_hint": "Dragging snaps to 15°, hold Shift for 1° steps",
         "orientation_dial": "Reading orientation dial",
         "orientation_degrees": "Angle in degrees",
@@ -183,7 +181,10 @@
         "confirm_del_annotation": "是，刪除此標註",
         "del_annotation_confirmation": "標註已成功刪除",
         "project_edit_success": "您的專案已成功更新！",
-        "settings_updated_success": "設定已成功更新！"
+        "settings_updated_success": "設定已成功更新！",
+        "turn_annotations": "是否同時旋轉已單獨設定方向的標註？",
+        "confirm_turn_annotations": "旋轉",
+        "keep_annotations": "保持不變"
     },
     "annotation": {
         "no_content": "尚無內容",

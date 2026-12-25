@@ -5,6 +5,7 @@ const SMALL   = 120;
 const SPEED   = 2;
 const ARROW_V = 24;
 const ARROW_H = 20;
+const FALLBACK_SIZES = ['!1000,1000', '!512,512'];
 
 class AdnoNavigator extends Component {
     constructor(props) {
@@ -20,7 +21,8 @@ class AdnoNavigator extends Component {
         this.navH    = 0;
         this.navImgW = 0;
         this.navImgH = 0;
-        this.state = { showV: false, showH: false };
+        this.failedSources = new Set();
+        this.state ={ showV: false, showH: false };
     }
 
     componentDidMount() {
@@ -91,8 +93,7 @@ class AdnoNavigator extends Component {
         this.scrollLeft = 0;
 
         if (this.imgRef.current && imgUrl) {
-            const src = imgUrl.replace(/\/full\/[^/]+\//, `/full/${this.navImgW},/`);
-            this.imgRef.current.src          = src;
+            this.loadSource();
             this.imgRef.current.style.width  = this.navImgW + 'px';
             this.imgRef.current.style.height = this.navImgH + 'px';
         }
@@ -109,6 +110,26 @@ class AdnoNavigator extends Component {
             this.applyScroll();
             this.drawRect();
         });
+    }
+
+    sourceCandidates = () => {
+        const { imgUrl } = this.props;
+        const sizes = [`${this.navImgW},`, ...FALLBACK_SIZES];
+        const urls = sizes.map(size => imgUrl.replace(/\/full\/[^/]+\//, `/full/${size}/`));
+
+        return [...new Set(urls)].filter(url => !this.failedSources.has(url));
+    }
+
+    loadSource = () => {
+        const [next] = this.sourceCandidates();
+
+        if (next)
+            this.imgRef.current.src = next;
+    }
+
+    onImgError = () => {
+        this.failedSources.add(this.imgRef.current.getAttribute('src'));
+        this.loadSource();
     }
 
     maxScrollTop = () => {
@@ -289,6 +310,7 @@ class AdnoNavigator extends Component {
                             className="adno-navigator-img"
                             alt=""
                             draggable={false}
+                            onError={this.onImgError}
                         />
                         <canvas ref={this.canvasRef} className="adno-navigator-canvas" />
                     </div>

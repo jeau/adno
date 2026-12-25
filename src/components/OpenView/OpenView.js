@@ -4,7 +4,7 @@ import { withRouter } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHouse, faPlay, faPause, faEye, faEyeSlash, faArrowRight, faArrowLeft, faUpRightAndDownLeftFromCenter, faRotate, faQuestion, faVolumeOff, faVolumeHigh, faCircleInfo, faExternalLink } from "@fortawesome/free-solid-svg-icons"
 import { getEye, computeNavigatorInfo, annotationShapes, placeEye } from "../../Utils/utils"
-import { CROSS_ORIGIN, applyAnnotationView, followViewerSize, syncViewerSize } from "../../Utils/viewport"
+import { CROSS_ORIGIN, applyAnnotationView, followViewerSize, keepHomeRotation, syncViewerSize } from "../../Utils/viewport"
 import { cutoutGroupIds } from "../../Utils/cutout"
 import { projectImages } from "../../Utils/images"
 import { parseShadowId, pickTargetOnImage, toShadow, toShadowAnnotations } from "../../Utils/targets"
@@ -101,6 +101,8 @@ class OpenView extends Component {
             prefixUrl: 'https://openseadragon.github.io/openseadragon/images/',
             crossOriginPolicy: this.crossOrigin()
         })
+
+        keepHomeRotation(this.openSeadragon, () => this.props.defaultRotation)
 
         this.openSeadragon.addOnceHandler('open', () => {
             const info = computeNavigatorInfo(this.openSeadragon);
@@ -348,7 +350,7 @@ class OpenView extends Component {
     finishClose = () => {
         this.setState({ openPanels: [] }, () => {
             syncViewerSize(this.openSeadragon)
-            this.changeAnno(this.props.selectedAnno, this.props.selectedTargetIndex)
+            this.showSelectionOrHome()
         })
     }
 
@@ -368,6 +370,15 @@ class OpenView extends Component {
         if (openPanels.join() !== this.state.openPanels.join()) {
             this.setState({ openPanels })
         }
+    }
+
+    showSelectionOrHome = () => {
+        if (this.props.selectedAnno) {
+            this.changeAnno(this.props.selectedAnno, this.props.selectedTargetIndex)
+            return
+        }
+
+        this.openSeadragon.viewport.goHome()
     }
 
     changeAnno = (annotation, targetIndex = 0) => {
@@ -658,7 +669,7 @@ class OpenView extends Component {
                     this._closeTimer = setTimeout(this.finishClose, CLOSE_WAIT + SCENE_PAUSE)
                 } else {
                     syncViewerSize(this.openSeadragon)
-                    this.changeAnno(this.props.selectedAnno, this.props.selectedTargetIndex)
+                    this.showSelectionOrHome()
                 }
             }
 
@@ -681,6 +692,10 @@ class OpenView extends Component {
 
             if (prevProps.showOutlines !== this.props.showOutlines) {
                 this.toggleOutlines(this.props.showOutlines)
+            }
+
+            if (prevProps.defaultRotation !== this.props.defaultRotation) {
+                this.showSelectionOrHome()
             }
 
             if (prevProps.showEyes !== this.props.showEyes)

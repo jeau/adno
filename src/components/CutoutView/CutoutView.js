@@ -7,6 +7,7 @@ import { withTranslation } from "react-i18next"
 
 import { groupRotation } from "../../Utils/groups"
 import { imageTileSource, projectImages } from "../../Utils/images"
+import { toMicroRotation } from "../../Utils/orientation"
 import { frameGroup, mountReadOnlyViewer } from "../../Utils/viewport"
 
 import "./CutoutView.css"
@@ -115,7 +116,7 @@ class CutoutView extends Component {
     }
 
     render() {
-        const rotation = groupRotation(this.props.annotation, this.props.groupId)
+        const microRotation = toMicroRotation(groupRotation(this.props.annotation, this.props.groupId), this.props.defaultRotation)
         const { minimized, size, position } = this.props.view
 
         const classes = ["cutout-panel", `cutout-panel--${size}`]
@@ -137,8 +138,8 @@ class CutoutView extends Component {
                         onPointerCancel={this.endDrag}>
 
                         <span className="cutout-title">
-                            {rotation
-                                ? this.props.t('annotation.cutout_rotated', { degrees: rotation })
+                            {microRotation
+                                ? this.props.t('annotation.cutout_rotated', { degrees: microRotation })
                                 : this.props.t('annotation.cutout_title')}
                         </span>
 

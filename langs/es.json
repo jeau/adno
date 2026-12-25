@@ -53,9 +53,7 @@
         "zoom_in": "ampliar",
         "zoom_out": "Alejar",
         "empty_list": "Sin opciones",
-        "orientation_inherit": "Valor por defecto del proyecto",
         "orientation": "Orientación",
-        "orientation_default": "por defecto",
         "orientation_free_hint": "Al arrastrar se ajusta a 15°, mantenga Mayús para pasos de 1°",
         "orientation_dial": "Dial de orientación de lectura",
         "orientation_degrees": "Ángulo en grados",
@@ -107,7 +105,10 @@
         "duplicate_project": "¿Realmente desea duplicar este proyecto?",
         "project_edit_success": "¡Proyecto editado con éxito!",
         "projects_list_up_to_date": "El listado de proyectos ha sido actualizado",
-        "settings_updated_success": "¡Configuraciones actualizadas con éxito!"
+        "settings_updated_success": "¡Configuraciones actualizadas con éxito!",
+        "turn_annotations": "¿Girar también las anotaciones que tienen su propia orientación?",
+        "confirm_turn_annotations": "Girar",
+        "keep_annotations": "Dejar"
     },
     "navbar": {
         "back_home": "Volver a inicio",

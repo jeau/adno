@@ -124,9 +124,7 @@
             "zones": "Zones"
         },
         "empty_list": "Aucune proposition",
-        "orientation_inherit": "Défaut du projet",
         "orientation": "Orientation",
-        "orientation_default": "par défaut",
         "orientation_free_hint": "Le glisser s'aligne sur 15°, maintenez Maj pour un pas de 1°",
         "orientation_dial": "Cadran d'orientation de lecture",
         "orientation_degrees": "Angle en degrés",
@@ -173,17 +171,20 @@
         "close": "Fermer"
     },
     "modal": {
-        "delete_project": "Voulez-vous vraiment supprimer ce projet ?",
-        "confirm_delete": "Supprimer mon projet",
+        "delete_project": "Supprimer ce projet ?",
+        "confirm_delete": "Supprimer",
         "cancel": "Annuler",
-        "projects_list_up_to_date": "La liste des projets a bien été mise à jour",
-        "duplicate_project": "Voulez-vous vraiment dupliquer ce projet ?",
-        "confirm_duplication": "Dupliquer mon projet",
-        "ask_delete": "Voulez-vous vraiment supprimer cette annotation ?",
-        "confirm_del_annotation": "Oui, supprimer cette annotation",
-        "del_annotation_confirmation": "L'annotation a bien été supprimée",
-        "project_edit_success": "Projet édité avec succés !",
-        "settings_updated_success": "Paramètres mis à jour avec succés !"
+        "projects_list_up_to_date": "Liste des projets mise à jour",
+        "duplicate_project": "Dupliquer ce projet ?",
+        "confirm_duplication": "Dupliquer",
+        "ask_delete": "Supprimer cette annotation ?",
+        "confirm_del_annotation": "Supprimer",
+        "del_annotation_confirmation": "Annotation supprimée",
+        "project_edit_success": "Projet mis à jour",
+        "settings_updated_success": "Paramètres mis à jour",
+        "turn_annotations": "Tourner aussi les annotations qui ont leur propre orientation ?",
+        "confirm_turn_annotations": "Tourner",
+        "keep_annotations": "Laisser"
     },
     "annotation": {
         "no_content": "aucun contenu",

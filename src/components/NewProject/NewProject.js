@@ -5,7 +5,7 @@ import ProjectSettings from "../Project/ProjectSettings";
 import { buildJsonProjectWithImg, buildJsonProjectWithManifest, get_url_extension, enhancedFetch, diffProjectSettings } from "../../Utils/utils";
 import { defaultProjectSettings } from "../../Utils/project";
 
-import Swal from "sweetalert2";
+import { toast } from "../Toast/store";
 
 import "./NewProject.css"
 
@@ -239,20 +239,10 @@ class NewProject extends Component {
                 .then((data) => {
                     return resolve(data ? JSON.parse(data) : {})
                 })
-                .catch(err => {
-                    Swal.fire({
-                        title: this.props.t('errors.wrong_url'),
-                        showCancelButton: false,
-                        showConfirmButton: true,
-                        confirmButtonText: 'OK',
-                        icon: 'error',
-                    })
-                        .then((result) => {
-                            if (result.isConfirmed) {
-                                localStorage.removeItem("adno_image_url")
-                                window.location.href = "/"
-                            }
-                        })
+                .catch(() => {
+                    localStorage.removeItem("adno_image_url")
+                    this.props.history.push("/")
+                    toast.error(this.props.t('errors.wrong_url'))
                 })
         })
     }
@@ -260,14 +250,8 @@ class NewProject extends Component {
     createProj = async (e) => {
         e.preventDefault()
 
-        if (this.state.projetcName === "") {
-            Swal.fire({
-                title: this.props.t('errors.no_title'),
-                showCancelButton: true,
-                showConfirmButton: false,
-                cancelButtonText: 'OK',
-                icon: 'warning',
-            })
+        if (this.state.projectName === "") {
+            toast.warning(this.props.t('errors.no_title'))
         } else {
             this.setState({ isLoading: true })
             const GRANTED_IMG_EXTENSIONS = process.env.GRANTED_IMG_EXTENSIONS.split(",")
@@ -345,13 +329,7 @@ class NewProject extends Component {
 
                                                     resultLink += "/info.json"
                                                 } else {
-                                                    Swal.fire({
-                                                        title: this.props.t('errors.unable_reading_manifest'),
-                                                        showCancelButton: true,
-                                                        showConfirmButton: false,
-                                                        cancelButtonText: 'OK',
-                                                        icon: 'warning',
-                                                    })
+                                                    toast.warning(this.props.t('errors.unable_reading_manifest'))
                                                 }
 
                                                 project = buildJsonProjectWithManifest(projectID, this.state.projectName, this.state.projectDesc, resultLink)
@@ -378,44 +356,22 @@ class NewProject extends Component {
                                                     this.props.history.push(`/project/${projectID}/edit`)
                                                 })
                                         } else {
-                                            Swal.fire({
-                                                title: this.props.t('errors.no_iiif'),
-                                                showCancelButton: false,
-                                                showConfirmButton: true,
-                                                confirmButtonText: 'OK',
-                                                icon: 'error'
-                                            })
-                                                .then((result) => {
-                                                    if (result.isConfirmed) {
-                                                        this.props.history.push("/")
-                                                    }
-                                                })
+                                            this.props.history.push("/")
+                                            toast.error(this.props.t('errors.no_iiif'))
                                         }
 
                                     })
 
                                 } else {
                                     this.setState({ isLoading: false })
-                                    Swal.fire({
-                                        title: this.props.t('errors.unable_reading_manifest'),
-                                        showCancelButton: true,
-                                        showConfirmButton: false,
-                                        cancelButtonText: 'OK',
-                                        icon: 'warning',
-                                    })
+                                    toast.warning(this.props.t('errors.unable_reading_manifest'))
                                 }
                             })
                     }
 
                 } catch (err) {
                     this.setState({ isLoading: false })
-                    Swal.fire({
-                        title: this.props.t('errors.unable_reading_file'),
-                        showCancelButton: true,
-                        showConfirmButton: false,
-                        cancelButtonText: 'OK',
-                        icon: 'warning',
-                    })
+                    toast.warning(this.props.t('errors.unable_reading_file'))
                 }
             }
         }

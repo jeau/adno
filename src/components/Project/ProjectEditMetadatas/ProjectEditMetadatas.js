@@ -6,7 +6,7 @@ import { faSave } from "@fortawesome/free-solid-svg-icons";
 // Add Translations
 import { withTranslation } from "react-i18next";
 
-import Swal from "sweetalert2";
+import { toast } from "../../Toast/store";
 
 import "./ProjectEditMetadatas.css"
 import { projectDB } from "../../../services/db";
@@ -29,12 +29,7 @@ class ProjectEditMetadatas extends Component {
         if (!this.props.newProject) {
             projectDB.update(this.state.project.id, this.state.project)
 
-            Swal.fire({
-                title: this.props.t('modal.project_edit_success'),
-                showCancelButton: false,
-                confirmButtonText: 'Ok',
-                icon: 'success',
-            })
+            toast.success(this.props.t('modal.project_edit_success'))
         }
     }
 

@@ -124,9 +124,7 @@
             "zones": "பகுதிகள்"
         },
         "empty_list": "விருப்பங்கள் இல்லை",
-        "orientation_inherit": "திட்டத்தின் இயல்புநிலை",
         "orientation": "திசை",
-        "orientation_default": "இயல்புநிலை",
         "orientation_free_hint": "Dragging snaps to 15°, hold Shift for 1° steps",
         "orientation_dial": "Reading orientation dial",
         "orientation_degrees": "Angle in degrees",
@@ -183,7 +181,10 @@
         "confirm_del_annotation": "ஆம், இந்த சிறுகுறிப்பை நீக்கவும்",
         "del_annotation_confirmation": "சிறுகுறிப்பு வெற்றிகரமாக நீக்கப்பட்டது",
         "project_edit_success": "உங்கள் திட்டம் வெற்றிகரமாக புதுப்பிக்கப்பட்டது!",
-        "settings_updated_success": "அமைப்புகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன!"
+        "settings_updated_success": "அமைப்புகள் வெற்றிகரமாக புதுப்பிக்கப்பட்டன!",
+        "turn_annotations": "சொந்த திசையமைவு கொண்ட குறிப்புகளையும் சுழற்றவா?",
+        "confirm_turn_annotations": "சுழற்று",
+        "keep_annotations": "அப்படியே விடு"
     },
     "annotation": {
         "no_content": "இன்னும் உள்ளடக்கம் இல்லை",

@@ -5,6 +5,14 @@ const { BASE_URL, clearProjectsDB, expandSidebar, readProject, seedProject } = r
 
 const fixture = require('./orientation.fixture.json');
 
+const TURNED_PROJECT = {
+    ...fixture,
+    settings: {
+        ...fixture.settings,
+        defaultRotation: 90
+    }
+};
+
 const UPRIGHT = 0;
 const UPSIDE_DOWN = 1;
 const INHERITS = 2;
@@ -39,8 +47,8 @@ function focus(page, index) {
 /**
  * @param {import('@playwright/test').Page} page
  */
-async function openViewer(page) {
-    await seedProject(page, fixture);
+async function openViewer(page, project = fixture) {
+    await seedProject(page, project);
     await page.goto(`${BASE_URL}/#/project/${fixture.id}/view`);
     await page.waitForSelector('.a9s-annotation', { timeout: 30000 });
     await expandSidebar(page);
@@ -50,8 +58,8 @@ async function openViewer(page) {
 /**
  * @param {import('@playwright/test').Page} page
  */
-async function openEditor(page) {
-    await seedProject(page, fixture);
+async function openEditor(page, project = fixture) {
+    await seedProject(page, project);
     await page.goto(`${BASE_URL}/#/project/${fixture.id}/edit`);
     await page.waitForSelector('.editor-viewer', { timeout: 30000 });
     await page.waitForTimeout(1500);
@@ -131,32 +139,45 @@ test.describe('Setting the angle in the editor', () => {
         await expect.poll(() => rotationOf(page)).toBe(45);
     });
 
-    test('inheriting the project default drops the angle', async ({ page }) => {
+    test('a null gap drops the angle', async ({ page }) => {
         await openEditor(page);
         await openDial(page, UPSIDE_DOWN);
 
-        await page.locator('.orientation-inherit input').click();
+        await page.locator('.orientation-angle-input').fill('0');
+        await page.locator('.orientation-angle-input').press('Enter');
         await page.waitForTimeout(800);
 
         expect(await storedRotation(page, UPSIDE_DOWN)).toBeUndefined();
-        await expect(page.locator('.zone-group-angle')).not.toHaveText(/°/);
+        await expect(page.locator('.zone-group-angle')).toHaveText('0°');
     });
 
-    test('leaving the project default gives the group its own angle', async ({ page }) => {
-        await openEditor(page);
-        await openDial(page, UPRIGHT);
+    test('on a turned project the dial shows the gap and the absolute angle is stored', async ({ page }) => {
+        await openEditor(page, TURNED_PROJECT);
+        await openDial(page, UPSIDE_DOWN);
 
-        await expect(page.locator('.orientation-angle-input')).toBeDisabled();
+        await expect(page.locator('.zone-group-angle')).toHaveText('+90°');
 
-        await page.locator('.orientation-inherit input').click();
+        await page.locator('.orientation-angle-input').fill('30');
+        await page.locator('.orientation-angle-input').press('Enter');
         await page.waitForTimeout(800);
 
-        expect(await storedRotation(page, UPRIGHT)).toEqual({ type: 'ImageApiSelector', rotation: '0' });
-        await expect(page.locator('.orientation-angle-input')).toBeEnabled();
+        expect(await storedRotation(page, UPSIDE_DOWN)).toEqual({ type: 'ImageApiSelector', rotation: '120' });
+        await expect.poll(() => rotationOf(page)).toBe(120);
     });
 });
 
 test.describe('Reading orientation', () => {
+
+    test('a turned project opens at its rotation and home comes back to it', async ({ page }) => {
+        await openViewer(page, TURNED_PROJECT);
+        await expect.poll(() => rotationOf(page)).toBe(90);
+
+        await focus(page, UPSIDE_DOWN);
+        await expect.poll(() => rotationOf(page), { timeout: 10000 }).toBe(180);
+
+        await page.locator('#home-button').click();
+        await expect.poll(() => rotationOf(page), { timeout: 10000 }).toBe(90);
+    });
 
     test('the viewport turns to the angle the annotation carries', async ({ page }) => {
         await openViewer(page);

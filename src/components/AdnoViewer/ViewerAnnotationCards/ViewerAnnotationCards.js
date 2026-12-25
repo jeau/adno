@@ -57,7 +57,8 @@ class ViewerAnnotationCards extends Component {
                                             openFullAnnotationView={(annotation) => this.props.openFullAnnotationView(annotation)}
                                             project={this.props.selectedProject}
                                             annotation={annotation}
-                                            contentPosition={this.props.contentPosition} />
+                                            contentPosition={this.props.contentPosition}
+                                            defaultRotation={this.props.defaultRotation} />
                                     </div>
                                 )
                             })}

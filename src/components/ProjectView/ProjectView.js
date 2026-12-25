@@ -4,8 +4,8 @@ import { withRouter } from "react-router";
 import { faCopy, faDownload, faEye, faNotdef, faPenToSquare, faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
-import Swal from 'sweetalert2';
-
+import { askConfirmation } from "../Confirm";
+import { toast } from "../Toast/store";
 import { corsProxyUrl, enhancedFetch } from "../../Utils/utils";
 import { exportManifest, fromAny, isAdnoExport } from "../../services/format";
 
@@ -153,46 +153,43 @@ class ProjectView extends Component {
         this.setState({ imgFailed: true })
     }
 
-    deleteProj = (projID) => {
-        Swal.fire({
-            title: this.props.t('modal.delete_project'),
-            showCancelButton: true,
-            confirmButtonText: this.props.t('modal.confirm_delete'),
-            cancelButtonText: this.props.t('modal.cancel'),
-            icon: 'warning',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                projectDB.delete(projID)
-                    .then(() => {
-                        Swal.fire(this.props.t('modal.projects_list_up_to_date'), '', 'success')
-                            .then(async (result) => {
-                                const projects = await projectDB.getAll()
-                                result.isConfirmed && this.props.updateProjectsList(projects)
-                            })
-                    })
-            }
-        })
+    refreshProjectsList = async () => {
+        const projects = await projectDB.getAll()
+
+        this.props.updateProjectsList(projects)
+        toast.success(this.props.t('modal.projects_list_up_to_date'))
     }
 
-    duplicate = (projID) => {
-        Swal.fire({
-            title: this.props.t('modal.duplicate_project'),
-            showCancelButton: true,
-            confirmButtonText: this.props.t('modal.confirm_duplication'),
-            cancelButtonText: this.props.t('modal.cancel'),
-            icon: 'warning',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                projectDB.duplicate(projID, this.props.t('project.copy'))
-                    .then(() => {
-                        Swal.fire(this.props.t('modal.projects_list_up_to_date'), '', 'success')
-                            .then(async (result) => {
-                                const projects = await projectDB.getAll()
-                                result.isConfirmed && this.props.updateProjectsList(projects)
-                            })
-                    })
-            }
+    deleteProj = async (projID) => {
+        const confirmed = await askConfirmation({
+            title: this.props.t('modal.delete_project'),
+            confirmLabel: this.props.t('modal.confirm_delete'),
+            cancelLabel: this.props.t('modal.cancel'),
+            destructive: true
         })
+
+        if (!confirmed) {
+            return
+        }
+
+        await projectDB.delete(projID)
+        await this.refreshProjectsList()
+    }
+
+    duplicate = async (projID) => {
+        const confirmed = await askConfirmation({
+            title: this.props.t('modal.duplicate_project'),
+            confirmLabel: this.props.t('modal.confirm_duplication'),
+            cancelLabel: this.props.t('modal.cancel'),
+            destructive: false
+        })
+
+        if (!confirmed) {
+            return
+        }
+
+        await projectDB.duplicate(projID, this.props.t('project.copy'))
+        await this.refreshProjectsList()
     }
 
     render() {

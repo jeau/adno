@@ -124,9 +124,7 @@
             "zones": "Zones"
         },
         "empty_list": "No options",
-        "orientation_inherit": "Project default",
         "orientation": "Orientation",
-        "orientation_default": "default",
         "orientation_free_hint": "Dragging snaps to 15°, hold Shift for 1° steps",
         "orientation_dial": "Reading orientation dial",
         "orientation_degrees": "Angle in degrees",
@@ -173,17 +171,20 @@
         "close": "Close"
     },
     "modal": {
-        "delete_project": "Would you really want to delete this project?",
-        "confirm_delete": "Yes, delete my project",
+        "delete_project": "Delete this project?",
+        "confirm_delete": "Delete",
         "cancel": "Cancel",
-        "projects_list_up_to_date": "Projects list have been updated",
-        "duplicate_project": "Would you really want to duplicate this project ?",
-        "confirm_duplication": "Yes, duplicate this project",
-        "ask_delete": "Would you really like to delete this annotation ?",
-        "confirm_del_annotation": "Yes, delete this annotation",
-        "del_annotation_confirmation": "Annotation deleted successfully",
-        "project_edit_success": "Your project have been updated successfully !",
-        "settings_updated_success": "Settings updated successfully !"
+        "projects_list_up_to_date": "Project list updated",
+        "duplicate_project": "Duplicate this project?",
+        "confirm_duplication": "Duplicate",
+        "ask_delete": "Delete this annotation?",
+        "confirm_del_annotation": "Delete",
+        "del_annotation_confirmation": "Annotation deleted",
+        "project_edit_success": "Project updated",
+        "settings_updated_success": "Settings updated",
+        "turn_annotations": "Also turn the annotations that have their own orientation?",
+        "confirm_turn_annotations": "Turn",
+        "keep_annotations": "Leave"
     },
     "annotation": {
         "no_content": "no content yet",

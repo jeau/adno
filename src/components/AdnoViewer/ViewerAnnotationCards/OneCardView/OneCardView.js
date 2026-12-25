@@ -23,7 +23,7 @@ class OneCardView extends Component {
     render() {
         return (
             <div className="anno-card-body">
-                <AnnotationBadges annotation={this.props.annotation} translate={this.props.t} />
+                <AnnotationBadges annotation={this.props.annotation} defaultRotation={this.props.defaultRotation} translate={this.props.t} />
 
                 <div className="card-tags-list">
                     {

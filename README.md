@@ -1,5 +1,7 @@
 # Adno
 
+[![Playwright tests](https://github.com/adnodev/adno/actions/workflows/playwright.yml/badge.svg)](https://github.com/adnodev/adno/actions/workflows/playwright.yml)
+
 Adno is a web application for viewing, editing and sharing narratives and pathways on static images and IIIF images.
 
 ## Table of Contents

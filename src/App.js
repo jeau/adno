@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, Suspense, lazy } from "react";
 import {
     HashRouter, Route, Switch
 } from "react-router-dom";
@@ -16,6 +16,10 @@ import Toaster from "./components/Toast";
 import { createBrowserHistory } from "history";
 
 const history = createBrowserHistory();
+
+const Seed = import.meta.env.DEV
+    ? lazy(() => import("./components/Seed"))
+    : null
 
 export default class App extends Component {
     constructor(props) {
@@ -49,6 +53,14 @@ export default class App extends Component {
     }
 
     render() {
+        const seedRoute = Seed && (
+            <Route exact path="/seed">
+                <Suspense fallback={null}>
+                    <Seed />
+                </Suspense>
+            </Route>
+        )
+
         return (
             <HashRouter history={history}>
                 <Switch>
@@ -78,6 +90,8 @@ export default class App extends Component {
                     <Route exact path="/">
                         <Home />
                     </Route>
+
+                    {seedRoute}
 
                     <Route>
                         <NotFound />
